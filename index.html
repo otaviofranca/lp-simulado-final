@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LP — Simulado da prova final</title>
+<meta name="claude:search" content="Simulado interativo de estudo com 32 questões antigas de Linguagens de Programação (Sebesta), capítulos 5, 6, 9, 10 e 12, com gabarito. O estudante escreve as respostas, confere exercícios de cálculo automaticamente, revela o gabarito, se autoavalia e acompanha o progresso por capítulo. Visual de folha de prova, com modo foco tipo flashcard, modo dia e noite, ordenação por tipo e data de aplicação, sorteio de questões e cronômetro.">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f8a'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ELP%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('lpfinal:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#ffffff,#161a21);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b0);--line:light-dark(#e3e5ea,#2a303b);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb3ff);--ok:light-dark(#1f7a3a,#5fd38a);--warn:light-dark(#a86400,#f0b450);--soft:light-dark(#f4f6f9,#1c212a);--code:light-dark(#f6f7f9,#11151b);--hero:light-dark(#0b4f8a,#0c2c4d);--onc:light-dark(#fff,#0b0e13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+pre,.scroll{overflow-x:auto}code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}code{overflow-wrap:anywhere}
+html{scroll-padding-top:120px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar select,.bar button{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:0 12px;font-size:15px}
+.bar .pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bar .tm{font-family:"JetBrains Mono",monospace;font-size:15px;min-width:64px;text-align:center}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.prog{height:4px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.hero{background:var(--hero);color:#fff}
+.hero .in{max-width:1240px;margin:auto;padding:36px 16px 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+.hero p{margin:12px 0 0;max-width:60ch;opacity:.92}
+.count{font-size:15px;margin-top:14px;display:inline-block;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+.dash{display:grid;gap:10px}
+.dash .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.dash .trk{height:14px;background:rgba(255,255,255,.16);border-radius:4px;overflow:hidden;display:flex}
+.dash .trk b{background:#7ee29b}.dash .trk s{background:#ffd27a}.dash .trk u{background:#ff8a8f}
+.dash .tot{font-size:38px;font-weight:700;line-height:1}
+.leg{font-size:13px;opacity:.85}
+@media(max-width:780px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top">
+ <div class="bar">
+  <select id="fCap" aria-label="Filtrar capítulo">
+   <option value="all">Todos os capítulos (32)</option>
+   <option value="5">Cap. 5 · Nomes, vinculações, escopos</option>
+   <option value="6">Cap. 6 · Tipos de dados</option>
+   <option value="9">Cap. 9 · Subprogramas</option>
+   <option value="10">Cap. 10 · Implementação de subprogramas</option>
+   <option value="12">Cap. 12 · Orientação a objetos</option>
+   <option value="bad">Só as que errei / parciais</option>
+   <option value="new">Só as que ainda não avaliei</option>
+   <option value="rand">Sorteio de 10 questões</option>
+  </select>
+  <select id="fOrd" aria-label="Ordenar questões">
+   <option value="prova">Ordem por capítulo</option>
+   <option value="tipo-new">Por tipo · mais recentes primeiro</option>
+   <option value="tipo-old">Por tipo · mais antigas primeiro</option>
+   <option value="data-new">Por data · mais recentes primeiro</option>
+   <option value="data-old">Por data · mais antigas primeiro</option>
+  </select>
+  <div class="tools">
+   <button id="bFoco" type="button">Modo foco</button>
+   <button id="bTimer" type="button" aria-label="Iniciar ou pausar cronômetro">▶</button>
+   <span class="tm" id="tm">00:00</span>
+   <button id="bTheme" type="button" aria-label="Alternar entre modo dia e modo noite">Modo noite</button>
+   <button id="bAll" type="button">Revelar todas</button>
+   <button id="bReset" type="button">Limpar</button>
+  </div>
+ </div>
+ <div class="yrs"><span>Ano em que caiu:</span>
+  <button type="button" data-y="2020" aria-pressed="true">2020</button>
+  <button type="button" data-y="2024" aria-pressed="true">2024</button>
+  <button type="button" data-y="2025" aria-pressed="true">2025</button>
+  <button type="button" data-y="2026" aria-pressed="true">2026</button>
+  <button type="button" id="yAll" aria-pressed="true">Todos</button>
+  <span id="nq"></span>
+ </div>
+ <div class="prog"><i id="pg"></i></div>
+</header>
+
+<section class="hero">
+ <div class="in">
+  <div>
+   <h1>Prova final de LP: as 32 questões antigas, com gabarito</h1>
+   <p>Responda primeiro, depois revele. Os exercícios de cálculo (passagem de parâmetros, vinculação de ambiente, pares de deslocamento, acesso raso) são corrigidos na hora. Nas teóricas, confira os pontos-chave e se avalie.</p>
+   <span class="count" id="cd"></span>
+  </div>
+  <div class="dash">
+   <div style="display:flex;gap:14px;align-items:baseline"><span class="tot" id="tot">0/32</span><span class="leg">acertos · <b style="color:#7ee29b">■</b> acertei <b style="color:#ffd27a">■</b> parcial <b style="color:#ff8a8f">■</b> errei</span></div>
+   <div id="dash"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+main{max-width:1240px;margin:auto;padding:24px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.capt{font-size:26px;font-weight:700;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.capt:first-child{margin-top:0}
+.q{border-bottom:1px solid var(--line);padding:26px 0}
+.q .hd{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.q .n{font-size:28px;font-weight:700;color:var(--red);line-height:1}
+.q .meta{font-size:13px;color:var(--mute)}
+.q .st{margin-left:auto;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.q .st.ok{background:var(--ok);color:var(--onc)}.q .st.par{background:var(--warn);color:var(--onc)}.q .st.err{background:var(--red);color:var(--onc)}
+.q .en{margin:10px 0}
+.q .en ol{margin:6px 0;padding-left:1.4em}
+.q pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.45;margin:10px 0}
+.q textarea{width:100%;min-height:110px;font:16px/1.5 Literata,serif;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper);resize:vertical}
+.chk{margin:12px 0;padding:14px;background:var(--soft);border-radius:10px}
+.chk h4{margin:0 0 8px;font-size:15px}
+.chk .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 14px}
+.chk label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+.chk input[type=text]{min-height:44px;font-size:16px;font-family:"JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--paper)}
+.chk input.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}
+.chk input.bad{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.chk .res{font-size:14px;margin-top:8px;font-weight:600}
+.rp{display:grid;gap:10px}
+.rp .it{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.rp .it span{flex:1 1 260px}
+.rp .it label{display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.act button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:15px}
+.act .rev{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act .g1.on{background:var(--ok);color:var(--onc);border-color:var(--ok)}
+.act .g2.on{background:var(--warn);color:var(--onc);border-color:var(--warn)}
+.act .g3.on{background:var(--red);color:var(--onc);border-color:var(--red)}
+.ans{display:none;margin-top:14px;border-left:4px solid var(--blue);padding:4px 0 4px 16px}
+.q.open .ans{display:block}
+.ans h4{margin:0 0 6px;font-size:15px;color:var(--blue)}
+.ans ul{margin:4px 0 8px;padding-left:1.2em}
+.ans p{margin:6px 0}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keys label{font-size:14px;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:var(--soft);cursor:pointer}
+.tip{margin-top:10px;padding:10px 12px;border-radius:8px;background:light-dark(#fdecee,#2a1519);font-size:15px}
+.tip b{color:var(--red)}
+body.foco .q{display:none}body.foco .q.cur{display:block}body.foco .capt{display:none}
+.nav{display:none;gap:8px;margin-top:18px;align-items:center}
+body.foco .nav{display:flex}
+.nav button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+.nav span{font-size:14px;color:var(--mute)}
+.q .cap{display:none;font-size:12.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+body.ord .q .cap{display:inline-block}
+.yrs{max-width:1240px;margin:auto;padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.yrs button{min-height:36px;padding:0 14px;border:1px solid var(--line);background:var(--paper);border-radius:999px;font-size:15px}
+.yrs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yrs #nq{margin-left:auto}
+@media(max-width:700px){.yrs{gap:6px}.yrs>span:first-child{flex:1 1 100%}.yrs button{min-height:44px;padding:0 11px}.yrs #nq{margin-left:0;flex:1 1 100%}}
+html{scroll-padding-top:150px}
+.q .new{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--red);color:var(--onc)}
+@media(max-width:700px){
+ html{scroll-padding-top:12px}
+ .top{position:static}
+ .bar select{flex:1 1 100%}
+ .tools{margin-left:0;width:100%}
+ .tools button{padding:0 10px;font-size:14px}
+ .tools .tm{min-width:56px}
+ .hero .in{padding:24px 16px 22px;gap:22px}
+ .capt{font-size:22px}
+ .q{padding:20px 0}
+ .q .n{font-size:24px}
+ .q pre{font-size:13px}
+ .act button{flex:1 1 auto}
+ .act .rev{flex:1 1 100%}
+ .chk .g{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+</style>
+<main>
+ <div>
+  <div id="list"></div>
+  <div class="nav"><button id="prev" type="button">← Anterior</button><button id="next" type="button">Próxima →</button><span id="pos"></span></div>
+ </div>
+
+<style>
+aside .box{position:sticky;top:90px;display:grid;gap:14px;font-size:15px;align-content:start;max-height:calc(100vh - 110px);overflow-y:auto}
+aside h2{font-size:22px}
+aside .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper)}
+aside .card h3{font-size:16px;color:var(--red);margin-bottom:6px}
+aside .card p{margin:4px 0}
+aside .card ul{margin:4px 0;padding-left:1.1em}
+@media(max-width:980px){aside .box{position:static;max-height:none;overflow:visible}}
+</style>
+ <aside>
+  <div class="box">
+   <h2>Resumo relâmpago</h2>
+   <div class="card"><h3>Escopo da prova final</h3>
+    <p>Segundo a profa. Rosianni (9ª edição):</p>
+    <ul><li>Cap. 5: 5.3 a 5.7</li><li>Cap. 6: 6.2, 6.5 (6.5.5, 6.5.6 e 6.5.7 pouco prováveis), 6.7, 6.9</li><li>Cap. 9: 9.1 a 9.6</li><li>Cap. 10: 10.1 a 10.4 e 10.6</li><li>Cap. 12: 12.1 a 12.3</li></ul>
+    <p>O simulado só tem questões dessas seções. Os caps. 7, 8 e 11 não estão na lista.</p>
+    <p>Sem questão antiga aqui, para revisar na teoria: 6.2, 6.7, 9.1 a 9.4, 10.1 a 10.3 e 12.1.</p></div>
+   <div class="card"><h3>Escopo estático × dinâmico</h3>
+    <p><b>Estático:</b> procura no <i>pai onde foi declarado</i> (texto do programa).</p>
+    <p><b>Dinâmico:</b> procura em <i>quem chamou</i> (pilha de chamadas). O primeiro nome encontrado esconde os demais.</p></div>
+   <div class="card"><h3>Passagem de parâmetros</h3>
+    <ul><li><b>Valor:</b> cópia, original nunca muda.</li><li><b>Referência:</b> alias, muda na hora.</li><li><b>Valor-resultado:</b> cópia na entrada, copia de volta no <i>retorno</i> (sobrescreve o que mudou no meio).</li></ul></div>
+   <div class="card"><h3>Subprograma como parâmetro</h3>
+    <ul><li><b>Rasa:</b> ambiente de quem <i>executa</i> a chamada (subx).</li><li><b>Profunda:</b> ambiente onde foi <i>definido</i>.</li><li><b>Ad hoc:</b> ambiente de quem <i>passou</i> como parâmetro.</li></ul></div>
+   <div class="card"><h3>Par (encadeamento, local)</h3>
+    <p>1º = profundidade de quem usa − profundidade de quem declara.</p>
+    <p>2º = posição no registro: 0 retorno, 1 lig. estática, 2 lig. dinâmica, 3+ parâmetros e locais em ordem.</p></div>
+   <div class="card"><h3>Raso × profundo</h3>
+    <p><b>Raso:</b> acesso a variável rápido, chamada cara (pilha por nome).</p>
+    <p><b>Profundo:</b> chamada rápida, acesso não local caro (percorre a cadeia).</p></div>
+  </div>
+ </aside>
+</main>
+
+<script>
+{
+const Q=[
+// ===== CAP 5
+{n:1,cap:5,meta:'§5.3 · caiu em 2020.1 P1 Q6 · (1,0)',en:'Quais os principais atributos das variáveis e o que cada um deles significa?',
+ans:`<ul><li><b>Nome:</b> identificador usado para acessar a variável.</li><li><b>Endereço:</b> posição de memória onde está armazenada.</li><li><b>Valor:</b> conteúdo guardado nessa posição.</li><li><b>Tipo:</b> define os valores possíveis e as operações permitidas.</li><li><b>Tempo de vida:</b> período em que fica alocada durante a execução.</li><li><b>Escopo:</b> parte do programa em que pode ser usada.</li></ul>`,
+keys:['Nome','Endereço','Valor','Tipo','Tempo de vida','Escopo'],tip:'São <b>seis</b>. Decore a sigla <b>N-E-V-T-T-E</b>.'},
+{n:2,cap:5,meta:'§5.4.2 · caiu em 2025.1 P1 Q2 · 2026 P1 Q2 · (1,5)',en:'O que é vinculação dinâmica de tipos? Comente duas desvantagens da vinculação dinâmica de tipos.',
+ans:`<p>O tipo da variável é definido <b>durante a execução</b>, quando ela recebe um valor; a mesma variável pode receber tipos diferentes (em Python, <code>x = 10</code> e depois <code>x = "abc"</code>).</p><p><b>1. Menor confiabilidade:</b> erros de tipo não são detectados pelo compilador e só aparecem na execução.</p><p><b>2. Custo de execução:</b> a verificação de tipos ocorre em tempo de execução, e a execução fica mais lenta (normalmente interpretada).</p>`,
+keys:['tipo definido na execução','exemplo','confiabilidade','custo/verificação em execução'],tip:'Dê um <b>exemplo</b>: ajuda a garantir a nota cheia.'},
+{n:3,cap:5,meta:'§5.4.3 · caiu em 2020.1 P1 Q3 · 2020.2 P1 Q5 · 2024.1 P1 Q2 · 2025.1 P1 Q3 · 2026 P1 Q3 · (1,5)',en:'Em relação às vinculações de armazenamento das variáveis, podemos separar as variáveis escalares em quatro categorias, de acordo com seus tempos de vida: estáticas, dinâmicas da pilha, dinâmicas do monte explícitas e dinâmicas do monte implícitas. Responda:<ol type="a"><li>Cite pelo menos uma vantagem e uma desvantagem que as variáveis <b>estáticas</b> têm sobre todas as outras.</li><li>Cite pelo menos uma vantagem e uma desvantagem que as variáveis <b>dinâmicas na pilha</b> apresentam.</li><li>Cite pelo menos uma vantagem e uma desvantagem que as variáveis <b>dinâmicas na heap implícitas</b> têm sobre todas as outras.</li></ol>',
+ans:`<p><b>a) Estáticas.</b> Vantagem: eficiência (endereçamento direto, sem custo de alocação na execução). Desvantagem: não permitem recursão quando são as únicas variáveis locais.</p><p><b>b) Dinâmicas da pilha.</b> Vantagem: permitem recursão (cada chamada tem sua cópia). Desvantagem: custo de alocação e liberação em execução (e endereçamento indireto).</p><p><b>c) Dinâmicas do monte implícitas.</b> Vantagem: flexibilidade máxima (criadas ao receber valor, podem mudar de tipo). Desvantagem: custo em execução e perda de detecção de erros pelo compilador.</p>`,
+keys:['estática: eficiência','estática: sem recursão','pilha: recursão','pilha: custo alocar/liberar','implícita: flexibilidade','implícita: custo + erros'],tip:'É a questão que <b>mais caiu</b> (5 vezes). Treine até escrever sem olhar.'},
+{n:4,cap:5,meta:'§5.5 · caiu em 2025.1 P1 Q5 · 2026 P1 Q4 · (1,0)',code:String.raw`procedure Main is
+   X : Integer;
+   procedure Sub1 is
+   begin  Put(X);  end;        -- de Sub1
+   procedure Sub2 is
+      X : Integer;
+   begin  X := 10;  Sub1;  end; -- de Sub2
+begin  X := 5;  Sub2;  end;     -- de Main`,
+en2:'Que valor de X será impresso em Sub1 com escopo <b>estático</b>? E com escopo <b>dinâmico</b>? Justifique (só vale se justificada corretamente).',
+chk:[['Estático','5'],['Dinâmico','10']],
+ans:`<p><b>Estático: 5.</b> Sub1 não declara X; procura-se no pai estático (onde Sub1 foi declarada), que é Main, onde X = 5.</p><p><b>Dinâmico: 10.</b> Procura-se em quem chamou Sub1, que é Sub2, cujo X local vale 10.</p>`,
+keys:['estático → Main','dinâmico → Sub2 (chamador)'],tip:'Sem justificativa a questão vale <b>zero</b>.'},
+{n:5,cap:5,meta:'§5.5 · caiu em 2020.1 P1 Extra 3 · 2024.1 P1 Q4 · (1,0)',code:String.raw`var x, y, z;
+function sub1() {
+   var a, y, z;
+   function sub2() {  var a, b, z;  ...  }
+   ...
+}
+function sub3() {  var a, x, w;  ...  }`,
+en2:'Liste todas as variáveis visíveis nos corpos de sub1, sub2 e sub3 (escopo estático), junto com o nome da função onde foram declaradas.',
+ans:`<ul><li><b>sub1:</b> a, y, z (sub1); x (global)</li><li><b>sub2:</b> a, b, z (sub2); y (sub1); x (global)</li><li><b>sub3:</b> a, x, w (sub3); y, z (global)</li></ul><p>A variável local esconde a externa de mesmo nome.</p>`,
+keys:['sub1 correta','sub2 correta','sub3 correta']},
+{n:6,cap:5,meta:'§5.5.2 · caiu em 2020.1 P1 Extra 5 · 2024.1 P1 Q6 · (1,0)',code:String.raw`void fun(void) {
+   int a, b, c;               /* definição 1 */
+   ...
+   while (...) {
+      int b, c, d;            /* definição 2 */
+      ...  <---- 1
+      while (...) {
+         int c, d, e;         /* definição 3 */
+         ...  <---- 2
+      }
+      ...  <---- 3
+   }
+   ...  <---- 4
+}`,
+en2:'Para cada um dos quatro pontos, liste as variáveis visíveis com o número da definição.',
+ans:`<ul><li><b>Ponto 1:</b> a(1); b, c, d(2)</li><li><b>Ponto 2:</b> a(1); b(2); c, d, e(3)</li><li><b>Ponto 3:</b> a(1); b, c, d(2)</li><li><b>Ponto 4:</b> a, b, c(1)</li></ul><p>No ponto 3 o bloco interno terminou: <i>e</i> deixa de existir e c, d voltam a ser da definição 2.</p>`,
+keys:['ponto 1','ponto 2','ponto 3','ponto 4'],tip:'Pegadinha: ponto 3 é <b>igual</b> ao ponto 1, sem o <i>e</i>.'},
+{n:7,cap:5,meta:'§5.6 · caiu em 2020.1 P1 Q2 · 2024.1 P1 Q3 · 2025.1 P1 Q4 · (1,0)',en:'Considere o fragmento de programa a seguir em C:',code:String.raw`void imprimeCabecalho ( ) {
+   . . .
+}  /* Fim de imprimeCabecalho */
+void calcula ( ) {
+   int soma;
+   . . .
+   imprimeCabecalho ( );
+}  /* Fim de calcula */`,
+en2:'O que se pode afirmar sobre o escopo e o tempo de vida da variável soma em relação à função imprimeCabecalho()?',
+ans:`<p><b>Escopo:</b> soma é local de calcula, então <b>não</b> está no escopo de imprimeCabecalho (não pode ser acessada lá).</p><p><b>Tempo de vida:</b> vai da chamada até o retorno de calcula; como imprimeCabecalho é chamada antes de calcula terminar, soma <b>continua viva</b> na memória.</p><p>Conclusão: está viva, mas fora do escopo. Escopo e tempo de vida são conceitos diferentes.</p>`,
+keys:['fora do escopo','viva (tempo de vida)','escopo ≠ tempo de vida']},
+{n:8,cap:5,meta:'§5.7 · caiu em 2020.1 P1 Q7 · 2024.1 P1 Q4 · 2025.1 P1 Q6 · (1,0)',en:'Considere o seguinte programa:',code:String.raw`program main;
+  var c, x, y, z : integer;
+  procedure sub1;
+    var a, y, z : integer;
+    procedure sub2;
+      var a, b, z : integer;
+      begin   {sub2}
+        . . .            <=== AQUI
+      end;    {sub2}
+    begin     {sub1}
+      . . .
+    end;      {sub1}
+  procedure sub3;
+    var a, x, w : integer;
+    begin     {sub3}
+      . . .
+    end;      {sub3}
+begin  {main}
+  . . .
+end.   {main}`,
+en2:'Suponha a sequência de chamadas: main chama sub1, que chama sub3, que chama sub2.<ol type="a"><li>Mostre o ambiente de referenciamento em sub2 com escopo estático;</li><li>Mostre o ambiente de referenciamento em sub2 com escopo dinâmico.</li></ol>',
+ans:`<p><b>a) Estático</b> (sub2 → sub1 → main):</p><ul><li>a, b, z de sub2</li><li>y de sub1</li><li>c, x de main</li></ul><p><b>b) Dinâmico</b> (sub2 → sub3 → sub1 → main):</p><ul><li>a, b, z de sub2</li><li>x, w de sub3</li><li>y de sub1</li><li>c de main</li></ul>`,
+keys:['estático: a,b,z sub2','estático: y sub1','estático: c,x main','dinâmico: x,w sub3','dinâmico: y sub1, c main'],tip:'No dinâmico, siga a <b>ordem de chamadas</b>, não a de declaração. Nome já encontrado não entra de novo.'},
+{n:9,cap:5,meta:'§5.7 · caiu em 2020.1 P1 Extra 4 · 2024.1 P1 Q5 · (1,0)',code:String.raw`void main() { int a, b, c; ... }
+void fun1(void) { int b, c, d; ... }
+void fun2(void) { int c, d, e; ... }
+void fun3(void) { int d, e, f; ... }`,
+en2:'Assumindo <b>escopo dinâmico</b>, quais variáveis são visíveis durante a execução da última função chamada? Inclua o nome da função em que cada uma foi definida.<br>a) main → fun1 → fun2 → fun3 &nbsp; b) main → fun3 → fun2 → fun1',
+chk:[['a) d','fun3'],['a) e','fun3'],['a) f','fun3'],['a) c','fun2'],['a) b','fun1'],['a) a','main'],['b) b','fun1'],['b) c','fun1'],['b) d','fun1'],['b) e','fun2'],['b) f','fun3'],['b) a','main']],chkHint:'Escreva a função onde cada variável visível foi declarada.',
+ans:`<p><b>a)</b> d, e, f (fun3); c (fun2); b (fun1); a (main)</p><p><b>b)</b> b, c, d (fun1); e (fun2); f (fun3); a (main)</p>`,keys:['a) correta','b) correta']},
+{n:10,cap:5,meta:'§5.7 · caiu em 2026 P1 Q7 · (1,0)',en:'Considere o seguinte programa:',code:String.raw`program main;
+  var r, x, y, z : integer;
+  procedure sub1;
+    var a, y, z : integer;
+    procedure sub2;
+      var a, b, z : integer;
+      begin   {sub2}
+        . . .
+      end;    {sub2}
+    begin     {sub1}
+      . . .
+    end;      {sub1}
+  procedure sub3;
+    var a, x, w : integer;
+    begin     {sub3}
+      . . .
+    end;      {sub3}
+begin  {main}
+  . . .
+end.   {main}`,
+en2:'Suponha a sequência: main chama sub1, que chama sub2, que chama sub3.<ol type="a"><li>Ambiente de referenciamento em sub3 com escopo estático;</li><li>Ambiente de referenciamento em sub3 com escopo dinâmico.</li></ol><b>Atenção:</b> para cada variável, especifique a função em que foi declarada.',
+ans:`<p><b>a) Estático</b> (sub3 → main):</p><ul><li>a, x, w de sub3</li><li>r, y, z de main</li></ul><p><b>b) Dinâmico</b> (sub3 → sub2 → sub1 → main):</p><ul><li>a, x, w de sub3</li><li>b, z de sub2</li><li>y de sub1</li><li>r de main</li></ul>`,
+keys:['estático: a,x,w sub3','estático: r,y,z main','dinâmico: b,z sub2','dinâmico: y sub1','dinâmico: r main'],tip:'Diferença para a Q8: aqui o ponto é <b>sub3</b>, filho direto de main. No estático, sub1 nem entra.'},
+{n:11,cap:5,meta:'§5.7 · caiu em 2020.2 P1 Q4 · (2,0)',en:'Considere o seguinte programa e mostre o ambiente de referenciamento no ponto indicado:',code:String.raw`program main;
+  var x, y, z: integer;
+  proc p1 {
+    var b, z, y: integer;
+    . . .
+    p3;
+  }
+  proc p2 {
+    var a, b, y: integer;
+    proc p3 {
+      var b, x, w: integer;
+      - - - - - - - - - - - - > AQUI!
+    }
+    p1;
+  }
+  p2;
+}`,
+en2:'<ol type="a"><li>Supondo escopo estático;</li><li>Supondo escopo dinâmico.</li></ol>',
+ans:`<p><b>a) Estático</b> (p3 → p2 → main):</p><ul><li>b, x, w de p3</li><li>a, y de p2</li><li>z de main</li></ul><p><b>b) Dinâmico</b> (chamadas main → p2 → p1 → p3):</p><ul><li>b, x, w de p3</li><li>z, y de p1</li><li>a de p2</li></ul><p>Nenhuma variável de main fica visível: todos os nomes já foram achados antes.</p>`,
+keys:['estático: a,y de p2','estático: z de main','dinâmico: z,y de p1','dinâmico: a de p2','main sem nada no dinâmico'],tip:'Vale <b>2,0</b>. Ache a sequência de chamadas no código: main chama p2, p2 chama p1, p1 chama p3.'},
+// ===== CAP 6
+{n:12,cap:6,meta:'§6.5.3 · caiu em 2020.1 P1 Q1 · 2020.2 P1 Q3b · 2020.1 P1 Extra 6 · 2024.1 P1 Q5 · 2025.1 P1 Q7 · 2026 P1 Q6 · (2,0)',en:'Escolha duas categorias de matrizes (matriz estática, matriz dinâmica da pilha fixa, matriz dinâmica da pilha, matriz dinâmica do monte fixa e matriz dinâmica do monte) para explicar as diferenças entre elas com relação à vinculação da faixa de índices e de armazenamento.',
+ans:`<p><b>Matriz estática:</b> faixa de índices e armazenamento vinculados <b>antes da execução</b> (estaticamente). Vantagem: eficiência, sem alocar/liberar em execução. Ex.: arrays <code>static</code> em C.</p><p><b>Matriz dinâmica do monte:</b> faixa de índices e armazenamento vinculados <b>durante a execução</b> e podem mudar várias vezes (cresce/encolhe). Vantagem: flexibilidade. Desvantagem: custo de alocar/liberar no monte.</p><p><b>Diferença:</b> a estática tem tamanho fixo definido previamente; a do monte pode mudar de tamanho em execução.</p>`,
+keys:['faixa de índices','armazenamento','quando ocorre (antes × durante)','vantagem/desvantagem','exemplo'],tip:'A que <b>mais caiu</b> junto com a Q3 (6 vezes). Sempre fale das <b>duas</b> vinculações: faixa de índices <i>e</i> armazenamento.'},
+{n:13,cap:6,meta:'§6.9 · caiu em 2026 P1 Q5 · (2,0)',en:'Um problema comum com o uso de ponteiros são as variáveis dinâmicas do monte perdidas. Existem diferentes algoritmos de coleta de lixo para liberar áreas de memória que não estão mais acessíveis ao programa. Explique duas desvantagens desse método.',
+ans:`<p><b>1. Custo de tempo e espaço</b> (contagem de referências): é preciso manter e atualizar um contador em cada célula a cada mudança de ponteiro; além disso, <b>referências circulares</b> nunca chegam a zero e não são liberadas.</p><p><b>2. Pausas na execução</b> (marcação e varredura): o programa pode parar enquanto o coletor percorre a memória marcando e varrendo, causando atrasos perceptíveis, ruins para sistemas de tempo real.</p>`,
+keys:['contagem de referências: custo do contador','referências circulares','marcação e varredura: pausas']},
+// ===== CAP 9
+{n:14,cap:9,meta:'§9.5 · caiu em 2025.1 P2 Q6 · 2026 P2 Q6 · (2,5)',en:'Considere o seguinte programa escrito em sintaxe C:',code:String.raw`int value = 2;
+void swap (int a,  int b) {
+   value = b;
+   b = a;
+   a = value;
+   value = 1;
+   printf("3)%d %d %d\n", a, b, value);
+}
+int main() {
+   list[2] = {1, 3};
+   swap(value, list[0]);
+   printf("1)%d %d %d\n", list[0], list[1], value);
+   value = 2;
+   list[0] = 1; list[1]= 3;
+   swap(list[0], list[1]);
+   printf("2)%d %d %d\n", list[0], list[1], value);
+   return 0;
+}`,
+en2:'Para cada letra, responda a saída do programa se apenas o método especificado fosse usado:<ol type="a"><li>Apenas passagem por valor</li><li>Apenas passagem por referência</li><li>Apenas passagem por valor-resultado (endereço calculado na chamada).</li></ol>',
+chk:[['a) 1ª linha "3)"','1 2 1'],['a) "1)"','1 3 1'],['a) 2ª "3)"','3 1 1'],['a) "2)"','1 3 1'],['b) 1ª "3)"','1 1 1'],['b) "1)"','1 3 1'],['b) 2ª "3)"','3 1 1'],['b) "2)"','3 1 1'],['c) 1ª "3)"','1 2 1'],['c) "1)"','2 3 1'],['c) 2ª "3)"','3 1 1'],['c) "2)"','3 1 1']],chkHint:'Digite os três números de cada linha (ex.: 1 2 1).',
+ans:`<p><b>a) Valor</b>: <code>3)1 2 1</code> · <code>1)1 3 1</code> · <code>3)3 1 1</code> · <code>2)1 3 1</code><br>Só a global value muda; a lista nunca.</p><p><b>b) Referência</b>: <code>3)1 1 1</code> · <code>1)1 3 1</code> · <code>3)3 1 1</code> · <code>2)3 1 1</code><br>a e b são apelidos: na 1ª chamada a ≡ value, então <i>a = value</i> e <i>value = 1</i> mexem na mesma variável.</p><p><b>c) Valor-resultado</b>: <code>3)1 2 1</code> · <code>1)2 3 1</code> · <code>3)3 1 1</code> · <code>2)3 1 1</code><br>No retorno, a → value (1) e b → list[0] (2).</p>`,
+tip:'Na referência, a 1ª linha é <b>1 1 1</b> porque <i>a</i> é a própria value: quando faz value = 1, o <i>a</i> também vira 1.'},
+{n:15,cap:9,meta:'§9.5 · caiu em 2020.2 P2 Q4 · (1,5)',en:'Considere o programa a seguir:',code:String.raw`int i = 3;   // i é uma variável global
+void fun(int a, int b) {
+   i = b; a++; b = a + b;
+}
+void main ( ) {
+   int lista [ 10 ];
+   lista [ i ] = 5;
+   fun( i , lista [ i ]);
+}`,
+en2:'Quais os valores de i e lista[3] após a chamada se a passagem for: a) por valor; b) por referência; c) por valor-resultado?',
+chk:[['a) i','5'],['a) lista[3]','5'],['b) i','6'],['b) lista[3]','11'],['c) i','4'],['c) lista[3]','9']],
+ans:`<p><b>a) Valor:</b> i = 5, lista[3] = 5. Só <i>i = b</i> altera a global.</p><p><b>b) Referência:</b> i = 6, lista[3] = 11. (i = 5; a++ → i = 6; b = 6 + 5 = 11)</p><p><b>c) Valor-resultado:</b> i = 4, lista[3] = 9. Cópias a = 3, b = 5 → i = 5, a = 4, b = 9; no retorno a → i (4, sobrescreve o 5) e b → lista[3] (9).</p>`,
+tip:'Valor-resultado: o <b>copy-back</b> no fim sobrescreve o i = 5 feito no meio.'},
+{n:16,cap:9,meta:'§9.6 · caiu em 2025.1 P2 Q4 · 2026 P2 Q4 · (1,5)',en:'Seja o programa a seguir, em uma linguagem parecida com JavaScript (considere escopo estático):',code:String.raw`function sub1 ( ) {
+   var x;
+   function sub2 ( ) {
+      alert (x);  // Cria uma caixa de diálogo com o valor de x
+   };
+   function sub3 ( ) {
+      var x;
+      x = 12;
+      sub4 (sub2);
+   };
+   function sub4 (subx) {
+      var x;
+      x = 3;
+      subx( );
+   };
+   x = 9;
+   sub3 ( );
+};`,
+en2:'Considere a execução de <b>sub2</b> quando chamada em <b>sub4</b>. Que valor é vinculado à variável x em sub2(), se a linguagem usa a) vinculação <b>rasa</b>; b) vinculação <b>profunda</b>; c) vinculação <b>ad hoc</b>?',
+chk:[['a) rasa','3'],['b) profunda','9'],['c) ad hoc','12']],
+ans:`<ul><li><b>a) Rasa: x = 3</b> — ambiente de sub4, onde subx() é executada.</li><li><b>b) Profunda: x = 9</b> — ambiente onde sub2 foi definida (sub1).</li><li><b>c) Ad hoc: x = 12</b> — ambiente de sub3, que passou sub2 como parâmetro.</li></ul>`,
+tip:'Rasa = quem <b>executa</b>; profunda = onde foi <b>definido</b>; ad hoc = quem <b>passou</b>.'},
+{n:17,cap:9,meta:'§9.6 · caiu em 2020.2 P2 Q5 · (1,5)',code:String.raw`program sub1;
+  var x, y : integer;
+  procedure sub2;
+     begin  writeln('x = ', x);  writeln('y = ', y);  end;
+  procedure sub3;
+     var x, y : integer;
+     begin  x := 3;  y := 6;  sub4(sub2);  end;
+  procedure sub4(procedure subx);
+     var x : integer;
+     begin  x := 4;  subx;  end;
+begin  x := 1;  y := 3;  sub3;  end.`,
+en2:'O que será impresso com a) vinculação rasa; b) vinculação profunda; c) vinculação ad hoc?',
+chk:[['a) x','4'],['a) y','6'],['b) x','1'],['b) y','3'],['c) x','3'],['c) y','6']],
+ans:`<ul><li><b>a) Rasa:</b> x = 4, y = 6 — x vem de sub4; y não existe em sub4, então vem de quem chamou sub4 (sub3).</li><li><b>b) Profunda:</b> x = 1, y = 3 — ambiente de definição de sub2 (programa principal).</li><li><b>c) Ad hoc:</b> x = 3, y = 6 — ambiente de sub3, que passou sub2.</li></ul>`,
+tip:'Na rasa, o <b>y</b> não está em sub4: continue descendo a pilha de chamadas até sub3. Esta questão também caiu na P2 que você fotografou (Q5, com o mesmo código).'},
+// ===== CAP 10
+{n:18,cap:10,meta:'§10.4 · versão de 2026 P3 · caiu em 2026 P3 Q3 · 2024.2 P3 Q2 · (1,0)',en:'Seja o programa a seguir, em uma linguagem Pascal-like. Mostre o par (deslocamento de encadeamento, deslocamento local) para cada acesso às variáveis em cada ponto 1, 2 e 3.',code:String.raw`program MAIN;
+  var X, I : integer;
+  procedure BIGSUB;
+    var A, B, C, J : integer;
+    procedure SUB1;
+      var A, D, K : integer;
+      begin { SUB1 }
+        A := B + C - J + I;  <------ ponto 1
+        . . .
+      end; { SUB1 }
+    procedure SUB2 (X : integer);
+      var B, D, E : integer;
+      procedure SUB3 (Y : integer);
+        var C, E : integer;
+        begin { SUB3 }
+          . . .
+          SUB1;
+          . . .
+          E := B + A;  <------ ponto 2
+        end; { SUB3 }
+      begin { SUB2 }
+        . . .
+        SUB3;
+        . . .
+        A := D + E;  <------ ponto 3
+      end; { SUB2 }
+    begin { BIGSUB }
+      . . .
+      SUB2(20);
+      . . .
+    end; { BIGSUB }
+begin { MAIN }
+  . . .
+  BIGSUB;
+  . . .
+end. { MAIN }`,
+chk:[['P1 · A','(0,3)'],['P1 · B','(1,4)'],['P1 · C','(1,5)'],['P1 · J','(1,6)'],['P1 · I','(2,4)'],['P2 · E','(0,5)'],['P2 · B','(1,4)'],['P2 · A','(2,3)'],['P3 · A','(1,3)'],['P3 · D','(0,5)'],['P3 · E','(0,6)']],chkHint:'Formato (encadeamento, local). Convenção: 0 retorno, 1 lig. estática, 2 lig. dinâmica, 3+ parâmetros e locais.',
+ans:`<p>Profundidades: MAIN 0 · BIGSUB 1 · SUB1 2 · SUB2 2 · SUB3 3.</p><ul><li><b>Ponto 1 (SUB1):</b> A (0,3) · B (1,4) · C (1,5) · J (1,6) · I (2,4)</li><li><b>Ponto 2 (SUB3):</b> E (0,5) · B (1,4) · A (2,3)</li><li><b>Ponto 3 (SUB2):</b> A (1,3) · D (0,5) · E (0,6)</li></ul><p>1º número: quantas ligações estáticas percorrer. 2º: posição no registro onde foi declarada.</p>`,
+tip:'<b>Parâmetros ocupam posição!</b> Em SUB2, X é o 3, então B = 4, D = 5, E = 6. Em SUB3, Y é o 3, C = 4, E = 5.'},
+{n:19,cap:10,meta:'§10.4 · versão de 2024.2 P3 · caiu em 2026 P3 Q3 · 2024.2 P3 Q2 · (1,0)',en:'Seja o programa a seguir, em uma linguagem Pascal-like. Mostre o par (deslocamento de encadeamento, deslocamento local) para cada acesso às variáveis em cada ponto 1, 2 e 3.',code:String.raw`program main;
+  var a, x : integer;
+  procedure bigsub;
+    var a, b : integer;
+    procedure sub1(n: integer);
+      var b, c : integer;
+      begin { sub1 }
+        a := b + x;  <-- ponto 1
+        . . .
+      end; { sub1 }
+    procedure sub2;
+      var c, d : integer;
+      procedure sub3;
+        var c, e : integer;
+        begin { sub3 }
+          . . .
+          sub1(5);
+          . . .
+          c := x + a;  <-- ponto 2
+        end; { sub3 }
+      begin { sub2 }
+        . . .
+        sub3;
+        . . .
+        c := b + a;  <-- ponto 3
+      end; { sub2 }
+    begin { bigsub }
+      . . .
+      sub2;
+      . . .
+    end; { bigsub }
+begin { main }
+  . . .
+  bigsub;
+  . . .
+end. { main }`,
+chk:[['P1 · a','(1,3)'],['P1 · b','(0,4)'],['P1 · x','(2,4)'],['P2 · c','(0,3)'],['P2 · x','(3,4)'],['P2 · a','(2,3)'],['P3 · c','(0,3)'],['P3 · b','(1,4)'],['P3 · a','(1,3)']],chkHint:'Formato (encadeamento, local).',
+ans:`<p>Profundidades: main 0 · bigsub 1 · sub1 2 · sub2 2 · sub3 3.</p><ul><li><b>Ponto 1 (sub1):</b> a (1,3) · b (0,4) · x (2,4)</li><li><b>Ponto 2 (sub3):</b> c (0,3) · x (3,4) · a (2,3)</li><li><b>Ponto 3 (sub2):</b> c (0,3) · b (1,4) · a (1,3)</li></ul>`,
+tip:'Em sub1, o parâmetro <b>n</b> fica no 3, então b local é <b>4</b>. O <i>a</i> mais próximo é o de bigsub, não o de main.'},
+{n:20,cap:10,meta:'§10.4 · caiu em 2020.2 P2 Q6 · (2,0)',code:String.raw`procedure Bigsub is
+  Mysum : Float;
+  procedure A is
+    X : Integer;
+    procedure B (Sum : Float) is
+      Y, Z : Float;
+    begin  ... C(Z); ...  end;   -- de B
+  begin  ... B(X); ...  end;     -- de A
+  procedure C (Plums : Float) is
+  begin  ...  end;               -- de C
+  L : Float;
+begin  ... A; ...  end;          -- de Bigsub`,
+en2:'Usando o exemplo, explique: encadeamento estático, profundidade estática, profundidade de aninhamento e deslocamento de encadeamento. (Você pode escolher apenas 3 dos 4 itens.)',
+ans:`<p><b>Encadeamento estático:</b> cadeia de ligações estáticas entre registros de ativação, seguindo a estrutura de declaração; cada ligação aponta para o registro do pai estático. Ex.: B → A → Bigsub.</p><p><b>Profundidade estática:</b> nível de aninhamento do subprograma. Bigsub = 0; A e C = 1; B = 2.</p><p><b>Profundidade de aninhamento / deslocamento de encadeamento:</b> número de ligações a percorrer para achar a variável = profundidade de quem referencia − profundidade de quem declarou. Ex.: em B, Mysum (de Bigsub) → 2 − 0 = 2.</p>`,
+keys:['estático: aponta pro pai estático','profundidades 0/1/2','2 − 0 = 2 para Mysum'],tip:'Use o <b>exemplo</b> em cada definição, como o enunciado pede.'},
+{n:21,cap:10,meta:'§10.4 · caiu em 2026 P3 Q1 · (1,0)',code:String.raw`procedure Main is
+  procedure Teste is
+    W : Float;
+    procedure Proc1 is
+      X : Integer;
+      procedure Proc2 (M : Float) is
+        Y, Z, V : Float;
+      begin  ...  end;          -- de Proc2
+    begin  ... Proc2(X); ...  end; -- de Proc1
+    procedure Proc3 (N : Float) is
+      S : Float;
+    begin  ...  <---- posição 1  end;  -- de Proc3
+    R : Float;
+  begin  ... Proc1; ...  end;      -- de Teste
+begin  ... Teste; ...  end;        -- de Main`,
+en2:'Mostre a pilha do sistema, com todas as instâncias dos registros de ativação, incluindo encadeamentos estáticos e dinâmicos, quando a execução atingir a posição 1, assumindo Main no nível 0. Modelo do registro (de baixo para cima): endereço de retorno · ligação estática · ligação dinâmica · parâmetro · variáveis locais.',
+ans:`<p>Do <b>topo</b> para a base (considerando que Proc2 chama Proc3 no seu "..."):</p><ul><li><b>Proc3:</b> local S · parâmetro N · LD → Proc2 · LE → Teste · retorno → Proc2</li><li><b>Proc2:</b> locais Y, Z, V · parâmetro M · LD → Proc1 · LE → Proc1 · retorno → Proc1</li><li><b>Proc1:</b> local X · LD → Teste · LE → Teste · retorno → Teste</li><li><b>Teste:</b> locais W, R · LD → Main · LE → Main · retorno → Main</li><li><b>Main</b> (base)</li></ul><p>Cadeia dinâmica: Proc3 → Proc2 → Proc1 → Teste → Main. Cadeia estática: Proc3 → Teste → Main.</p>`,
+keys:['ordem dos registros','LE de Proc3 → Teste','LE de Proc2 → Proc1','cadeia dinâmica','cadeia estática'],tip:'Desenhe as caixas na ordem do modelo (retorno embaixo, locais em cima). Proc3 é filho de <b>Teste</b>, então a LE dele aponta para Teste, mesmo sendo chamado por Proc2.'},
+{n:22,cap:10,meta:'§10.4 · caiu em 2024.2 P3 Q1 · (1,0)',code:String.raw`function main() {
+  function bigsub() {
+    function a(flag) {
+      var ...;                    // variável local de a
+      function b() { var x;  ... a(false); ... }
+      if (flag) b(); else c();
+    }
+    function c() {
+      var y, z;
+      function d() { var mysum;  ...  <---- 1 }
+      d();
+    }
+    a(true);
+  }
+  bigsub();
+}`,
+en2:'Sequência: bigsub chama a, a chama b, b chama a, a chama c e c chama d. Mostre a pilha com todas as instâncias dos registros de ativação, incluindo os encadeamentos estáticos e dinâmicos, na posição 1 (bigsub no nível 1).',
+ans:`<p>Do <b>topo</b> para a base:</p><ul><li><b>d:</b> local mysum · LD → c · LE → c · retorno → c</li><li><b>c:</b> locais y, z · LD → a (2ª) · LE → bigsub · retorno → a (2ª)</li><li><b>a (2ª chamada):</b> local · flag = false · LD → b · LE → bigsub · retorno → b</li><li><b>b:</b> local x · LD → a (1ª) · LE → a (1ª) · retorno → a (1ª)</li><li><b>a (1ª chamada):</b> local · flag = true · LD → bigsub · LE → bigsub · retorno → bigsub</li><li><b>bigsub:</b> LD → main · LE → main · retorno → main</li><li><b>main</b> (base)</li></ul><p>Cadeia dinâmica: d → c → a(2ª) → b → a(1ª) → bigsub → main. Cadeia estática: d → c → bigsub → main.</p>`,
+keys:['registro de c presente','duas instâncias de a','flag true/false','LE de c → bigsub','cadeias corretas'],tip:'<b>Não esqueça o registro de c!</b> O PDF de respostas pulou ele; aqui está corrigido. A LE de c aponta para <b>bigsub</b> (onde c foi declarada), não para a.'},
+{n:23,cap:10,meta:'§10.6 · versão de 2026 P3 · caiu em 2026 P3 Q2 · 2024.2 P3 Q3 · (1,0)',en:'Seja o seguinte programa em uma linguagem C-like, mas diferente de C.',code:String.raw`void fun1 ( ) {
+   int e, a;
+   . . .
+}
+void fun2( ) {
+   int b, c;
+   . . .
+}
+void fun3( ) {
+   int f, c;
+   . . .
+}
+void main( ) {
+   int a, b, d;
+   . . .
+}`,
+en2:'Utilizando o método alternativo para a implementação de acesso raso, onde são mantidas pilhas de variáveis, mostre o estado dessas pilhas quando fun3 estiver executando, sabendo que a ordem de execução é: main chama fun2; fun2 chama fun1; fun1 chama fun1 e fun1 chama fun3.',
+chk:[['pilha a','main, fun1, fun1'],['pilha b','main, fun2'],['pilha c','fun2, fun3'],['pilha d','main'],['pilha e','fun1, fun1'],['pilha f','fun3']],chkHint:'Da base para o topo, separado por vírgula (ex.: main, fun1).',
+ans:`<p>Da base para o topo:</p><ul><li><b>a:</b> main, fun1, fun1</li><li><b>b:</b> main, fun2</li><li><b>c:</b> fun2, fun3</li><li><b>d:</b> main</li><li><b>e:</b> fun1, fun1</li><li><b>f:</b> fun3</li></ul><p>O topo de cada pilha é a variável visível no momento.</p>`,
+tip:'fun1 é chamada <b>duas vezes</b>, então a e e aparecem 2× fun1.'},
+{n:24,cap:10,meta:'§10.6 · versão de 2024.2 P3 · caiu em 2026 P3 Q2 · 2024.2 P3 Q3 · (1,0)',en:'Seja o seguinte programa em uma linguagem C-like, mas diferente de C.',code:String.raw`void fun1() {
+   float a;
+   . . .
+}
+void fun2() {
+   int b, c;
+   . . .
+}
+void fun3() {
+   float d, e;
+   . . .
+}
+void main() {
+   char e, c;
+   . . .
+}`,
+en2:'Utilizando o método alternativo para a implementação de acesso raso, onde são mantidas pilhas para cada nome de variável, mostre o estado dessas pilhas quando fun3 estiver executando, sabendo que a ordem de execução é: main chama fun2; fun2 chama fun1; fun1 chama fun1 e fun1 chama fun3.',
+chk:[['pilha a','fun1, fun1'],['pilha b','fun2'],['pilha c','main, fun2'],['pilha d','fun3'],['pilha e','main, fun3']],chkHint:'Da base para o topo, separado por vírgula.',
+ans:`<p>Da base para o topo:</p><ul><li><b>a:</b> fun1, fun1</li><li><b>b:</b> fun2</li><li><b>c:</b> main, fun2</li><li><b>d:</b> fun3</li><li><b>e:</b> main, fun3</li></ul>`},
+{n:25,cap:10,meta:'§10.6 · caiu em 2020.2 P2 Q7 · (1,0)',en:'Existem ao menos duas maneiras pelas quais variáveis locais e referências não locais a elas podem ser implementadas em uma linguagem de escopo dinâmico: acesso profundo e acesso raso. Marque as características de cada uma delas (R = Acesso Raso, P = Acesso Profundo).',
+radio:[['As variáveis declaradas em subprogramas não são armazenadas nos registros de ativação desses subprogramas.','R'],['Fornece uma ligação rápida de subprogramas.','P'],['Referências às variáveis não locais são caras, especialmente referências às variáveis não locais distantes, considerando o encadeamento de chamadas.','P'],['Manter pilhas nas entradas e saídas de subprogramas é custoso.','R'],['Permite referências rápidas a variáveis não locais.','R']],
+ans:`<ol><li>Não ficam nos registros de ativação → <b>R</b></li><li>Ligação rápida de subprogramas → <b>P</b></li><li>Referências não locais caras → <b>P</b></li><li>Manter pilhas é custoso → <b>R</b></li><li>Referências rápidas a não locais → <b>R</b></li></ol><p>Raso: acesso rápido, chamada cara. Profundo: chamada rápida, acesso caro.</p>`},
+// ===== CAP 12
+{n:26,cap:12,meta:'§12.2–12.3 · versão de 2026 P3 · caiu em 2020.2 P3 Q5 · 2024.2 P3 Q5 · 2026 P3 Q5 · (3,0)',en:'"Uma linguagem orientada a objetos deve fornecer suporte para três recursos chave de linguagem: tipos de dados abstratos, herança e vinculação dinâmica de mensagens a métodos." (a) Nesse contexto, explique vinculação dinâmica de chamadas a métodos em linguagens orientadas a objetos e o que isso propicia de vantajoso? Dê um exemplo. (b) Em relação a herança, cite uma vantagem e uma desvantagem em se permitir herança múltipla.',
+ans:`<p><b>a)</b> A versão do método executada é escolhida <b>em tempo de execução</b>, conforme a <b>classe real do objeto</b>, e não o tipo declarado da variável. Vantagem: objetos diferentes respondem à mesma mensagem de formas diferentes, e é possível criar subclasses novas sem alterar o código que usa a classe-pai (extensibilidade/manutenção).</p><p>Ex.: <code>Forma</code> tem <code>desenhar()</code>; <code>Circulo</code> e <code>Quadrado</code> sobrescrevem. <code>Forma f = new Circulo(); f.desenhar();</code> executa o de Circulo.</p><p><b>b)</b> Vantagem: reaproveitar recursos de mais de uma classe. Desvantagem: conflitos de nomes (métodos iguais nas duas classes-pai, problema do diamante) e mais complexidade/custo na implementação.</p>`,
+keys:['tempo de execução','classe real do objeto','vantagem (extensibilidade)','exemplo','herança múltipla: vantagem','herança múltipla: conflito/diamante'],tip:'Vale <b>3,0</b>, a maior da prova. As Q26, Q27 e Q28 são versões da <b>mesma</b> questão: estude as três juntas.'},
+{n:27,cap:12,meta:'§12.2–12.3 · versão de 2024.2 P3 · caiu em 2020.2 P3 Q5 · 2024.2 P3 Q5 · 2026 P3 Q5 · (3,0)',en:'"Uma linguagem orientada a objetos deve fornecer suporte para três recursos chave de linguagem: tipos de dados abstratos, herança e vinculação dinâmica de mensagens a métodos." (a) Nesse contexto, explique o que significa vinculação dinâmica de chamadas a métodos em linguagens orientadas a objetos. Qual a relação entre vinculação dinâmica de métodos e polimorfismo? Utilize um exemplo para explicar. (b) Em relação a herança, cite uma vantagem e uma desvantagem em se permitir herança múltipla.',
+ans:`<p><b>a)</b> É a escolha, <b>durante a execução</b>, da versão do método conforme a classe real do objeto. Relação com polimorfismo: uma variável do tipo da classe-pai pode referenciar objetos de várias subclasses (variável polimórfica); a vinculação dinâmica é o que faz cada objeto executar a <b>sua</b> implementação.</p><p>Ex.: variável <code>Forma f</code> recebe <code>Circulo</code> ou <code>Quadrado</code>; <code>f.desenhar()</code> executa o método do objeto recebido.</p><p><b>b)</b> Vantagem: herdar recursos de duas ou mais classes (reúso). Desvantagem: conflito entre métodos herdados com mesmo nome e maior complexidade.</p>`,
+keys:['tempo de execução','variável polimórfica (tipo pai)','cada objeto executa a sua versão','exemplo','vantagem + desvantagem herança múltipla'],tip:'A P3 que você fotografou (Q5, 3,0) pediu: (a) a relação entre vinculação dinâmica e polimorfismo, com exemplo; (b) vantagem e desvantagem da herança múltipla <b>em vez de só herança simples</b>. A resposta acima cobre as duas partes.'},
+{n:28,cap:12,meta:'§12.2–12.3 · versão de 2020.2 P3 · caiu em 2020.2 P3 Q5 · 2024.2 P3 Q5 · 2026 P3 Q5 · (2,5)',en:'"Uma linguagem orientada a objetos deve fornecer suporte para três recursos chave de linguagem: tipos de dados abstratos, herança e vinculação dinâmica de mensagens a métodos." (a) Nesse contexto, cite uma vantagem de herança. (b) O que é vinculação dinâmica em linguagens orientadas a objetos? (c) Descreva uma situação em que a vinculação dinâmica é uma grande vantagem em relação à sua ausência.',
+ans:`<p><b>a)</b> Reúso de código: a subclasse herda atributos e métodos e só acrescenta ou modifica o necessário.</p><p><b>b)</b> Escolha da implementação de um método em tempo de execução, conforme a classe real do objeto.</p><p><b>c)</b> Programa de desenho com uma lista de formas: o laço chama <code>desenhar()</code> em todas, e cada uma executa a sua versão. Para adicionar uma nova forma (ex.: Triângulo), basta criar a subclasse, <b>sem modificar</b> o laço. Sem vinculação dinâmica, seria preciso um <code>switch</code> por tipo, alterado a cada nova forma.</p>`,
+keys:['reúso','tempo de execução','situação concreta','sem modificar o código existente']},
+// ===== NOVAS (das provas fotografadas)
+{n:29,cap:9,novo:1,meta:'§9.5 · caiu em 2026 P2 Q4 (prova fotografada) · (2,0)',en:'Considere o seguinte programa escrito em sintaxe parecida com C:',code:String.raw`void fun (int first, int second) {
+   first += 1;
+   second += second;
+}
+void main() {
+   int list[2] = {1, 3};
+   int i = 0;
+   fun(i, list[i]);
+}`,
+en2:'Para cada um dos seguintes métodos de passagem de parâmetros, quais são os valores de <b>i</b> e dos elementos de <b>list</b> após a chamada da função fun?<ol type="a"><li>Passado por valor</li><li>Passado por referência</li><li>Passado por valor-resultado (endereço do parâmetro real calculado no tempo da <b>chamada</b>, valores associados da esquerda para a direita)</li><li>Passado por valor-resultado (endereço do parâmetro real calculado no tempo do <b>retorno</b>, valores associados da esquerda para a direita)</li></ol>',
+chk:[['a) i','0'],['a) list','1 3'],['b) i','1'],['b) list','2 3'],['c) i','1'],['c) list','2 3'],['d) i','1'],['d) list','1 2']],chkHint:'Digite os valores da lista separados por espaço (ex.: 1 3).',
+ans:`<ul><li><b>a) Valor:</b> i = 0 e list = {1, 3}. Nada volta para o chamador.</li><li><b>b) Referência:</b> i = 1 e list = {2, 3}. first é apelido de i e second é apelido de list[0] (o endereço é fixado na chamada, quando i = 0). first += 1 faz i = 1; second += second faz list[0] = 2.</li><li><b>c) Valor-resultado, endereço na chamada:</b> i = 1 e list = {2, 3}. Cópias: first = 0 e second = 1; no fim, first = 1 e second = 2. No retorno, i = 1 e list[0] = 2 (os endereços já estavam guardados).</li><li><b>d) Valor-resultado, endereço no retorno:</b> i = 1 e list = {1, 2}. A cópia de volta vai da esquerda para a direita: primeiro i = first = 1, e só depois se calcula list[i], que agora é list[1] = 2.</li></ul>`,
+tip:'A diferença entre (c) e (d) é só <b>quando</b> o endereço de list[i] é calculado. Em (d), o i já foi alterado pela cópia de first.'},
+{n:30,cap:10,novo:1,meta:'§10.4 · caiu em 2026 P3 Q1 (sua prova) · (1,0)',en:'Seja o programa a seguir:',code:String.raw`function principal() {
+  var total;
+
+  function calcular(valor) {
+    var taxa;
+    ...
+    aplicarDesconto(taxa);
+    ...
+  } // fim de calcular
+
+  function aplicarDesconto(param) {
+    var final;
+
+    function validar() {
+      var status;
+      ...   <-------------------- Ponto 1
+    } // fim de validar
+
+    ...
+    validar();
+    ...
+  } // fim de aplicarDesconto
+
+  var base;
+  ...
+  calcular(base);
+  ...
+} // fim de principal`,
+en2:'Mostre a pilha do sistema com todas as instâncias dos registros de ativação, incluindo os encadeamentos estáticos e dinâmicos, quando a execução atingir o ponto 1 do programa. Modelo do registro (de baixo para cima): endereço de retorno · ligação estática · ligação dinâmica · parâmetro · variáveis locais. (1,0)',
+ans:`<p>Sequência lida no código: principal chama calcular(base), que chama aplicarDesconto(taxa), que chama validar(). Do <b>topo</b> para a base:</p><ul><li><b>validar:</b> local status · LD → aplicarDesconto · LE → aplicarDesconto · retorno → aplicarDesconto</li><li><b>aplicarDesconto:</b> local final · parâmetro param · LD → calcular · LE → principal · retorno → calcular</li><li><b>calcular:</b> local taxa · parâmetro valor · LD → principal · LE → principal · retorno → principal</li><li><b>principal</b> (base, nível 0): locais total e base</li></ul><p>Cadeia dinâmica: validar → aplicarDesconto → calcular → principal. Cadeia estática: validar → aplicarDesconto → principal.</p>`,
+keys:['4 registros na ordem certa','parâmetro e locais de cada um','LE de aplicarDesconto → principal','LE de validar → aplicarDesconto','cadeia dinâmica','cadeia estática'],tip:'<b>Pegadinha:</b> aplicarDesconto foi chamada por calcular, mas foi <i>declarada</i> em principal. Por isso a ligação dinâmica dela aponta para calcular e a estática aponta para principal.'},
+{n:31,cap:10,novo:1,meta:'§10.6 · caiu em 2026 P3 Q2 (sua prova) · (1,0)',en:'Seja o seguinte programa em uma linguagem C-like, mas diferente de C.',code:String.raw`void fun1() {
+   int a, b;
+   . . .
+}
+void fun2() {
+   int b, c;
+   . . .
+}
+void fun3() {
+   int a, d;
+   . . .
+}
+void main() {
+   int a, c, e;
+   . . .
+}`,
+en2:'Utilizando o método alternativo para a implementação de acesso raso, onde são mantidas pilhas para cada nome de variável, mostre o estado dessas pilhas quando fun3 estiver executando, sabendo que a ordem de execução é: main chama fun2; fun2 chama fun1; fun1 chama fun1; fun1 chama fun2 e fun2 chama fun3.<br>Nesse exato momento (com fun3 em execução), caso fun3 faça referência às variáveis a, b, c e e, a qual função pertence a declaração de cada uma dessas variáveis que será efetivamente acessada? (1,0)',
+chk:[['pilha a','main, fun1, fun1, fun3'],['pilha b','fun2, fun1, fun1, fun2'],['pilha c','main, fun2, fun2'],['pilha d','fun3'],['pilha e','main'],['acessa a','fun3'],['acessa b','fun2'],['acessa c','fun2'],['acessa e','main']],chkHint:'Pilhas: da base para o topo, separadas por vírgula. Nos quatro últimos, escreva a função da declaração acessada.',
+ans:`<p>Sequência: main → fun2 → fun1 → fun1 → fun2 → fun3. Pilhas, da base para o topo:</p><ul><li><b>a:</b> main, fun1, fun1, fun3</li><li><b>b:</b> fun2, fun1, fun1, fun2</li><li><b>c:</b> main, fun2, fun2</li><li><b>d:</b> fun3</li><li><b>e:</b> main</li></ul><p>Acessadas por fun3 (topo de cada pilha): <b>a</b> → fun3 (local) · <b>b</b> → fun2 (a chamada mais recente) · <b>c</b> → fun2 (a chamada mais recente) · <b>e</b> → main.</p>`,
+tip:'<b>fun2 foi chamada duas vezes.</b> A que vale para b e c é a 2ª, que está no topo. fun3 não declara b, c nem e, então o acesso vai ao topo da pilha de cada nome.'},
+{n:32,cap:10,novo:1,meta:'§10.4 · caiu em 2026 P3 Q3 (sua prova) · (1,0)',en:'Seja o programa a seguir, em uma linguagem Pascal-like. Mostre o par (deslocamento de encadeamento, deslocamento local) para cada acesso às variáveis em cada ponto 1, 2 e 3 do programa abaixo:',code:String.raw`program main;
+  var a, d : integer;
+  procedure procA;
+    var b, c : integer;
+    procedure procB(m : integer);
+      var a, b : integer;
+      begin { procB }
+        b := a + d;   { <-- ponto 1 }
+        . . .
+      end; { procB }
+    procedure procC;
+      var c, e : integer;
+      procedure procD;
+        var a, c : integer;
+        begin { procD }
+          . . .
+          procB(10);
+          . . .
+          e := a + b;   { <-- ponto 2 }
+        end; { procD }
+      begin { procC }
+        . . .
+        procD;
+        . . .
+        b := c + d;   { <-- ponto 3 }
+      end; { procC }
+    begin { procA }
+      . . .
+      procC;
+      . . .
+    end; { procA }
+begin { main }
+  . . .
+  procA;
+  . . .
+end. { main }`,
+chk:[['P1 · b','(0,5)'],['P1 · a','(0,4)'],['P1 · d','(2,4)'],['P2 · e','(1,4)'],['P2 · a','(0,3)'],['P2 · b','(2,3)'],['P3 · b','(1,3)'],['P3 · c','(0,3)'],['P3 · d','(2,4)']],chkHint:'Formato (encadeamento, local). Convenção: 0 retorno, 1 lig. estática, 2 lig. dinâmica, 3+ parâmetros e locais.',
+ans:`<p>Profundidades: main 0 · procA 1 · procB 2 · procC 2 · procD 3.<br>Posições: procA b(3) c(4) · procB m(3) a(4) b(5) · procC c(3) e(4) · procD a(3) c(4) · main a(3) d(4).</p><ul><li><b>Ponto 1 (procB):</b> b (0,5) · a (0,4) · d (2,4)</li><li><b>Ponto 2 (procD):</b> e (1,4) · a (0,3) · b (2,3)</li><li><b>Ponto 3 (procC):</b> b (1,3) · c (0,3) · d (2,4)</li></ul>`,
+tip:'O <b>b</b> do ponto 2 é o de procA, (2,3), e não o de procB: procB não é ancestral estático de procD. Em procB, o parâmetro <b>m</b> ocupa a posição 3, então a vira 4 e b vira 5.'}
+];
+
+const TIPOS=[
+ ['Atributos, vinculações e tempo de vida (teoria)',[1,2,3,7]],
+ ['Escopo estático × dinâmico e ambiente de referenciamento',[4,5,6,8,9,10,11]],
+ ['Tipos de dados: matrizes e coleta de lixo (teoria)',[12,13]],
+ ['Passagem de parâmetros (valor, referência, valor-resultado)',[14,15,29]],
+ ['Vinculação rasa, profunda e ad hoc',[16,17]],
+ ['Encadeamento estático e pares (encadeamento, local)',[18,19,20,32]],
+ ['Pilha de registros de ativação',[21,22,30]],
+ ['Acesso raso × profundo (variáveis não locais)',[23,24,25,31]],
+ ['Orientação a objetos: herança e vinculação dinâmica',[26,27,28]]];
+TIPOS.forEach((t,i)=>t[1].forEach(n=>{const q=Q.find(x=>x.n===n);q.tipo=i;q.tn=t[0]}));
+const lbl=k=>{const y=Math.floor(k/2);return y===2026?'2026':y+'.'+(k%2+1)};
+Q.forEach(q=>{const part=q.meta.split('caiu em')[1]||'';const ks=[...part.matchAll(/(20\d\d)(?:\.(\d))?/g)].map(m=>+m[1]*2+(m[2]?m[2]-1:0));q.first=Math.min(...ks);q.last=Math.max(...ks);q.yrs=ks.map(k=>Math.floor(k/2))});
+const ord=()=>document.getElementById('fOrd').value;
+let rnd=null;
+const YEARS=[2020,2024,2025,2026];
+let yrs=new Set(YEARS);
+const yf=q=>q.yrs.some(y=>yrs.has(y));
+const K='lpfinal:v1',VK='lpfinal:view',TK='lpfinal:theme';
+let S={a:{},c:{},g:{},r:{},keys:{},t:0};
+try{const s=JSON.parse(localStorage.getItem(K));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[\s()\[\]{}"';.,]/g,'');
+const capName={5:'Cap. 5 · Nomes, vinculações e escopos',6:'Cap. 6 · Tipos de dados',9:'Cap. 9 · Subprogramas',10:'Cap. 10 · Implementação de subprogramas',12:'Cap. 12 · Suporte à programação orientada a objetos'};
+const gl={ok:'Acertei',par:'Parcial',err:'Errei'};
+
+function card(q){
+ const id=q.n;
+ const chk=q.chk?`<div class="chk"><h4>Correção automática</h4>${q.chkHint?`<p style="margin:0 0 8px;font-size:14px;color:var(--mute)">${q.chkHint}</p>`:''}<div class="g">${q.chk.map((c,i)=>`<label>${esc(c[0])}<input type="text" id="c${id}_${i}" data-q="${id}" data-i="${i}" autocomplete="off" value="${esc((S.c[id]||{})[i]||'')}"></label>`).join('')}</div><div class="act"><button type="button" data-k="${id}">Conferir</button></div><div class="res" id="r${id}"></div></div>`:'';
+ const rad=q.radio?`<div class="chk rp">${q.radio.map((r,i)=>`<div class="it"><span>${i+1}. ${esc(r[0])}</span>${['R','P'].map(v=>`<label><input type="radio" name="r${id}_${i}" value="${v}" data-q="${id}" data-i="${i}" ${((S.c[id]||{})[i]===v)?'checked':''}> ${v}</label>`).join('')}</div>`).join('')}<div class="act"><button type="button" data-k="${id}">Conferir</button></div><div class="res" id="r${id}"></div></div>`:'';
+ const keys=q.keys?`<h4>Pontos-chave: marque o que você incluiu</h4><div class="keys">${q.keys.map((k,i)=>`<label><input type="checkbox" data-kq="${id}" data-ki="${i}" ${((S.keys[id]||{})[i])?'checked':''}> ${esc(k)}</label>`).join('')}</div>`:'';
+ const g=S.g[id];
+ return `<article class="q${S.r[id]?' open':''}" id="q${id}" data-n="${id}">
+ <div class="hd"><span class="n">${id}.</span><span class="cap">Cap. ${q.cap}</span>${q.novo?'<span class="new">nova · das suas provas</span>':''}<span class="meta">${esc(q.meta)}</span><span class="st ${g||''}" id="st${id}">${g?gl[g]:'não avaliada'}</span></div>
+ <div class="en">${q.en||''}</div>${q.code?`<pre><code>${esc(q.code)}</code></pre>`:''}${q.en2?`<div class="en">${q.en2}</div>`:''}
+ <textarea id="t${id}" data-t="${id}" placeholder="Escreva sua resposta aqui…" aria-label="Sua resposta da questão ${id}">${esc(S.a[id]||'')}</textarea>
+ ${chk}${rad}
+ <div class="act"><button type="button" class="rev" data-rev="${id}">${S.r[id]?'Esconder resposta':'Ver resposta'}</button>
+ <button type="button" class="g1${g==='ok'?' on':''}" data-g="${id}" data-v="ok">Acertei</button>
+ <button type="button" class="g2${g==='par'?' on':''}" data-g="${id}" data-v="par">Parcial</button>
+ <button type="button" class="g3${g==='err'?' on':''}" data-g="${id}" data-v="err">Errei</button></div>
+ <div class="ans"><h4>Gabarito</h4>${q.ans}${keys}${q.tip?`<div class="tip"><b>Atenção:</b> ${q.tip}</div>`:''}</div>
+ </article>`;
+}
+
+let view=[],cur=0;
+function ordered(a){
+ const o=ord(),c=f=>[...a].sort(f);
+ if(o==='tipo-new')return c((x,y)=>x.tipo-y.tipo||y.last-x.last||y.first-x.first||x.n-y.n);
+ if(o==='tipo-old')return c((x,y)=>x.tipo-y.tipo||x.first-y.first||x.last-y.last||x.n-y.n);
+ if(o==='data-new')return c((x,y)=>y.last-x.last||y.first-x.first||x.n-y.n);
+ if(o==='data-old')return c((x,y)=>x.first-y.first||x.last-y.last||x.n-y.n);
+ return c((x,y)=>x.cap-y.cap||x.n-y.n);
+}
+function heading(q){
+ const o=ord();
+ if(o.startsWith('tipo'))return {k:'t'+q.tipo,t:q.tn};
+ if(o==='data-new')return {k:'d'+q.last,t:'Caiu pela última vez em '+lbl(q.last)};
+ if(o==='data-old')return {k:'d'+q.first,t:'Caiu pela primeira vez em '+lbl(q.first)};
+ return {k:'c'+q.cap,t:capName[q.cap]};
+}
+const pick=()=>ordered(pick0().filter(yf));
+function pick0(){
+ const f=document.getElementById('fCap').value;
+ if(f==='rand'){if(!rnd)rnd=[...Q].filter(yf).sort(()=>Math.random()-.5).slice(0,10);return rnd}
+ if(f==='bad')return Q.filter(q=>S.g[q.n]==='err'||S.g[q.n]==='par');
+ if(f==='new')return Q.filter(q=>!S.g[q.n]);
+ if(f==='all')return Q;
+ return Q.filter(q=>String(q.cap)===f);
+}
+function render(){
+ view=pick();cur=0;
+ document.body.classList.toggle('ord',ord()!=='prova');
+ document.getElementById('nq').textContent=view.length===1?'1 questão':view.length+' questões';
+ let h='',last='';
+ if(!view.length)h='<p style="padding:30px 0;color:var(--mute)">Nenhuma questão neste filtro.</p>';
+ for(const q of view){const g=heading(q);if(g.k!==last){h+=`<h2 class="capt">${esc(g.t)}</h2>`;last=g.k}h+=card(q)}
+ document.getElementById('list').innerHTML=h;
+ for(const q of view)if(q.chk||q.radio)check(q.n,true);
+ setCur(0);stats();
+}
+function setCur(i){
+ const els=[...document.querySelectorAll('.q')];if(!els.length)return;
+ cur=Math.max(0,Math.min(els.length-1,i));
+ els.forEach((e,k)=>e.classList.toggle('cur',k===cur));
+ document.getElementById('pos').textContent=`${cur+1} de ${els.length}`;
+}
+function check(id,silent){
+ const q=Q.find(x=>x.n===id);let ok=0,tot=0,filled=0;
+ if(q.chk)q.chk.forEach((c,i)=>{const el=document.getElementById(`c${id}_${i}`);if(!el)return;tot++;const v=el.value.trim();if(v)filled++;
+  const good=norm(v)===norm(c[1]);if(good)ok++;el.classList.toggle('ok',!!v&&good&&!silent||(!!v&&good&&silent));el.classList.toggle('bad',!!v&&!good&&!silent)});
+ if(q.radio)q.radio.forEach((r,i)=>{tot++;const el=document.querySelector(`input[name="r${id}_${i}"]:checked`);if(el){filled++;if(el.value===r[1])ok++}});
+ const res=document.getElementById('r'+id);
+ if(silent){res.textContent=filled?`${ok} de ${tot} certos até agora`:'';return}
+ res.textContent=`${ok} de ${tot} certos`+(ok===tot?' — perfeito!':' — veja o gabarito para entender os vermelhos.');
+ res.style.color=ok===tot?'var(--ok)':'var(--red)';
+ if(ok===tot)grade(id,'ok');else if(ok>0&&!S.g[id])grade(id,'par');else if(ok===0&&!S.g[id])grade(id,'err');
+}
+function grade(id,v){
+ S.g[id]=v;save();
+ const st=document.getElementById('st'+id);if(st){st.className='st '+v;st.textContent=gl[v]}
+ document.querySelectorAll(`[data-g="${id}"]`).forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ stats();
+}
+function stats(){
+ const caps=[5,6,9,10,12];
+ document.getElementById('dash').innerHTML=caps.map(c=>{const qs=Q.filter(q=>q.cap===c),n=qs.length;
+  const o=qs.filter(q=>S.g[q.n]==='ok').length,p=qs.filter(q=>S.g[q.n]==='par').length,e=qs.filter(q=>S.g[q.n]==='err').length;
+  return `<div class="row"><span>Cap. ${c}</span><span class="trk"><b style="width:${o/n*100}%"></b><s style="width:${p/n*100}%"></s><u style="width:${e/n*100}%"></u></span><span>${o}/${n}</span></div>`}).join('');
+ const ok=Q.filter(q=>S.g[q.n]==='ok').length,done=Object.keys(S.g).length;
+ document.getElementById('tot').textContent=`${ok}/${Q.length}`;
+ document.getElementById('pg').style.width=(done/Q.length*100)+'%';
+}
+
+const list=document.getElementById('list');
+list.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.t){S.a[t.dataset.t]=t.value;save()}
+ else if(t.dataset.q){(S.c[t.dataset.q]=S.c[t.dataset.q]||{})[t.dataset.i]=t.value;save()}
+ else if(t.dataset.kq){(S.keys[t.dataset.kq]=S.keys[t.dataset.kq]||{})[t.dataset.ki]=t.checked;save()}
+});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rev){const id=b.dataset.rev,el=document.getElementById('q'+id);const o=!el.classList.contains('open');el.classList.toggle('open',o);S.r[id]=o;save();b.textContent=o?'Esconder resposta':'Ver resposta'}
+ else if(b.dataset.g)grade(b.dataset.g,b.dataset.v);
+ else if(b.dataset.k)check(+b.dataset.k);
+});
+list.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.chk input[type=text]')){e.preventDefault();check(+e.target.dataset.q)}});
+
+const saveView=()=>{try{localStorage.setItem(VK,JSON.stringify({cap:document.getElementById('fCap').value,ord:ord(),yrs:[...yrs]}))}catch(e){}};
+document.getElementById('fCap').addEventListener('change',()=>{rnd=null;saveView();render()});
+document.getElementById('fOrd').addEventListener('change',()=>{saveView();render()});
+document.getElementById('bFoco').addEventListener('click',e=>{const on=document.body.classList.toggle('foco');e.currentTarget.textContent=on?'Ver todas':'Modo foco';setCur(cur);window.scrollTo({top:0})});
+document.getElementById('prev').addEventListener('click',()=>{setCur(cur-1);window.scrollTo({top:0})});
+document.getElementById('next').addEventListener('click',()=>{setCur(cur+1);window.scrollTo({top:0})});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('foco')||e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('prev').click()});
+document.getElementById('bAll').addEventListener('click',e=>{const open=e.currentTarget.textContent==='Revelar todas';document.querySelectorAll('.q').forEach(q=>{q.classList.toggle('open',open);S.r[q.dataset.n]=open;const b=q.querySelector('.rev');if(b)b.textContent=open?'Esconder resposta':'Ver resposta'});save();e.currentTarget.textContent=open?'Esconder todas':'Revelar todas'});
+let rs=0;const bR=document.getElementById('bReset');
+bR.addEventListener('click',()=>{if(!rs){rs=1;bR.textContent='Confirmar? apaga tudo';setTimeout(()=>{rs=0;bR.textContent='Limpar'},3500);return}
+ S={a:{},c:{},g:{},r:{},keys:{},t:0};save();rs=0;bR.textContent='Limpar';tSec=0;showT();render()});
+
+let tSec=S.t||0,tRun=null;const tm=document.getElementById('tm'),bT=document.getElementById('bTimer');
+const showT=()=>{const h=Math.floor(tSec/3600),m=Math.floor(tSec%3600/60),s=tSec%60;tm.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
+bT.addEventListener('click',()=>{if(tRun){clearInterval(tRun);tRun=null;bT.textContent='▶'}else{tRun=setInterval(()=>{tSec++;S.t=tSec;if(tSec%5===0)save();showT()},1000);bT.textContent='❚❚'}});
+showT();
+
+try{const v=JSON.parse(localStorage.getItem(VK));if(v){const a=document.getElementById('fCap'),b=document.getElementById('fOrd');if([...a.options].some(o=>o.value===v.cap))a.value=v.cap;if([...b.options].some(o=>o.value===v.ord))b.value=v.ord;if(Array.isArray(v.yrs))yrs=new Set(v.yrs.map(Number).filter(y=>YEARS.includes(y)))}}catch(e){}
+
+const bTh=document.getElementById('bTheme');
+const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const isDark=()=>(document.documentElement.dataset.theme||(sysDark()?'dark':'light'))==='dark';
+const paintTheme=()=>{const d=isDark();bTh.textContent=d?'Modo dia':'Modo noite';bTh.setAttribute('aria-pressed',String(d))};
+bTh.addEventListener('click',()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem(TK,n)}catch(e){}paintTheme()});
+paintTheme();
+const yBtns=[...document.querySelectorAll('.yrs [data-y]')],yAll=document.getElementById('yAll');
+const paintY=()=>{yBtns.forEach(b=>b.setAttribute('aria-pressed',String(yrs.has(+b.dataset.y))));yAll.setAttribute('aria-pressed',String(YEARS.every(y=>yrs.has(y))))};
+const yChanged=()=>{rnd=null;saveView();paintY();render()};
+yBtns.forEach(b=>b.addEventListener('click',()=>{const y=+b.dataset.y;yrs.has(y)?yrs.delete(y):yrs.add(y);yChanged()}));
+yAll.addEventListener('click',()=>{yrs=new Set(YEARS);yChanged()});
+paintY();
+const d0=new Date();d0.setHours(0,0,0,0);const d1=new Date(2026,11,14);
+const days=Math.round((d1-d0)/864e5);
+document.getElementById('cd').textContent=days>1?`Prova: segunda, 14/12 · faltam ${days} dias`:days===1?'Prova: amanhã, segunda 14/12':days===0?'A prova é hoje. Boa sorte!':'Prova final: 14/12/2026';
+
+render();
+}
+</script>
+</body>
+</html>
